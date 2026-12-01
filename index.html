@@ -1,101 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Video Report Lab — Simulation</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Review Console</title>
 <style>
-:root{--bg:#070b13;--panel:#101827;--line:#24334a;--cyan:#46e6ff;--green:#54f0a2;--red:#ff5577;--muted:#8da0b8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#172d4a 0,#070b13 48%);color:#eaf4ff;font:15px/1.5 Inter,system-ui,Arial,sans-serif}
-.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--cyan)}.sim{border:1px solid #8a6b25;color:#ffd875;background:#332711;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:800;letter-spacing:1px}
-h1{font-size:clamp(25px,5vw,42px);line-height:1.1;margin:22px 0 8px}.sub{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.panel{background:linear-gradient(145deg,#121d2d,#0c1421);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 16px 50px #0005}.panel h2{font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin:0 0 16px}
-label{display:block;color:#b8c9dc;font-size:12px;margin:13px 0 6px}input,textarea{width:100%;background:#080f1b;border:1px solid #2a3b53;color:#eff8ff;padding:12px;border-radius:9px;outline:none;font:inherit}input:focus,textarea:focus{border-color:var(--cyan)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:0;border-radius:10px;padding:14px;margin-top:17px;background:linear-gradient(90deg,#1aa9ce,#4769ff);color:white;font-weight:900;letter-spacing:.5px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.hint{font-size:11px;color:#8294aa;margin-top:8px}
-.status{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.pill{font-size:11px;border:1px solid #235c4c;color:var(--green);padding:5px 8px;border-radius:30px}.bar{height:9px;background:#07101c;border:1px solid #263950;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .25s}
-.logs{height:225px;overflow:auto;background:#050a12;border:1px solid #1e3046;border-radius:10px;padding:12px;font:12px/1.8 ui-monospace,monospace;color:#8fffc1;margin-top:14px}.logs div:before{content:"> ";color:var(--cyan)}.logs .warn{color:#ffd875}.logs .bad{color:#ff829a}
-.result{display:none;margin-top:16px}.result.show{display:block}.resultbox{border:1px solid #4d3d25;background:#1c1a15;border-radius:12px;padding:16px}.resultbox h3{color:#ffd875;margin:0 0 8px}.profile{display:flex;gap:14px;align-items:center}.avatar{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#193a68,#111);border:2px solid var(--cyan);display:grid;place-items:center;font-size:25px;flex-shrink:0}.muted{color:var(--muted);font-size:13px}.stats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}.stats b{display:block;font-size:19px}.thumb{width:100%;max-height:180px;object-fit:contain;background:#050a12;border-radius:8px;margin-top:12px}.foot{text-align:center;color:#62758d;font-size:11px;margin:22px 0}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:14px}.panel{padding:16px}.row{grid-template-columns:1fr}}
-</style>
-</head>
+:root{--bg:#050a12;--panel:#0b1421;--panel2:#0e1b2b;--line:#20364e;--cyan:#28dfff;--blue:#246bff;--green:#31ed9b;--gold:#f4ca54;--muted:#91a5bc;--white:#edf6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% -20%,#123454 0,transparent 44%),#050a12;color:var(--white);font:14px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh}
+.browser{height:76px;background:#10151d;border-bottom:1px solid #303b49;padding:8px 18px 10px}
+.tabrow{display:flex;align-items:center;gap:12px;height:28px}.tab{background:#202a36;border-radius:10px 10px 0 0;padding:6px 16px;min-width:260px;font-size:12px;color:#e2ebf5}.dots{margin-left:auto;display:flex;gap:18px;color:#cbd5df}.address{height:32px;border-radius:18px;background:#080d14;border:1px solid #303b49;display:flex;align-items:center;padding:0 16px;color:#d7e3f0;font-size:12px;gap:10px}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 120px)}
+.sidebar{background:linear-gradient(180deg,#081321,#07101b);border-right:1px solid #1e344b;padding:22px 17px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 30px}.brand img{width:62px;height:62px;border-radius:50%;border:2px solid var(--cyan);object-fit:cover;box-shadow:0 0 20px #00cfff55}.brand strong{display:block;font-size:15px;letter-spacing:.5px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.nav{display:grid;gap:7px}.nav div{padding:12px 13px;border-radius:10px;color:#cbd9e8;display:flex;gap:12px;align-items:center}.nav .active{background:linear-gradient(90deg,#087bb5,#172c9a);box-shadow:0 0 18px #078bff55;color:white;border:1px solid #1c9cff}.ico{width:20px;text-align:center;font-size:17px}
+.sys{margin-top:auto;border:1px solid var(--line);background:#0a1725;border-radius:13px;padding:14px}.sys h3{font-size:13px;margin:0 0 10px}.sys p{margin:8px 0;color:#c5d4e4;font-size:12px;display:flex;justify-content:space-between}.online{color:var(--green)}
+main{padding:26px 28px 20px;min-width:0}.heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;gap:16px}.heading h1{font-size:30px;margin:0 0 4px;letter-spacing:-.6px}.heading p{color:var(--muted);margin:0}.tag{background:#302711;border:1px solid #84691e;color:#ffdc70;border-radius:7px;padding:7px 12px;font-size:10px;letter-spacing:1px;font-weight:800;white-space:nowrap}
+.disclosure{border:1px solid #715c27;background:#211c10;color:#d9c78d;border-radius:8px;padding:9px 12px;margin-bottom:16px;font-size:11px}
+.grid{display:grid;grid-template-columns:minmax(420px,.95fr) minmax(480px,1.12fr);gap:18px}.panel{background:linear-gradient(145deg,#0e1b2a,#09121e);border:1px solid #29415a;border-radius:16px;padding:20px;box-shadow:0 16px 45px #0005;min-width:0}.panel h2{font-size:15px;color:var(--cyan);letter-spacing:1px;margin:0 0 18px}
+label{display:block;color:#c1d1e2;font-size:12px;margin:13px 0 6px}input,select{width:100%;height:42px;background:#050d17;border:1px solid #2a4059;border-radius:9px;color:#f0f7ff;padding:0 12px;font:14px "Segoe UI",Arial;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #20cfff1a}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.inputicon{position:relative}.inputicon span{position:absolute;left:12px;top:11px;color:#9cb3ca}.inputicon input{padding-left:38px}.hint{font-size:11px;color:#8095ac;margin:10px 0}.btn{height:48px;width:100%;margin-top:14px;border:1px solid #24caff;border-radius:10px;background:linear-gradient(90deg,#05a8d5,#263de5);color:white;font-weight:800;letter-spacing:.5px;cursor:pointer;box-shadow:0 0 20px #168cff40}.btn:disabled{opacity:.6;cursor:wait}
+.activitytop{display:flex;justify-content:space-between;align-items:center}.state{border:1px solid #25704f;color:var(--green);padding:5px 10px;border-radius:20px;font-size:10px;font-weight:800}.bar{height:9px;background:#050b13;border:1px solid #23384e;border-radius:20px;overflow:hidden;margin-top:14px}.fill{height:100%;width:0;background:linear-gradient(90deg,#18bde5,#36f0a1);transition:width .25s}.progressline{display:flex;justify-content:space-between;color:#a8bbce;font-size:11px;margin:6px 0 12px}.logs{height:192px;overflow:auto;background:#03080e;border:1px solid #263b51;border-radius:10px;padding:12px;font:12px/1.65 Consolas,monospace;color:#42f5a3}.logs div:before{content:"› ";color:#37dfff}.logs .warn{color:#ffdb52}.logs .bad{color:#ff728f}
+.result{margin-top:14px;border:1px solid #a68a32;background:linear-gradient(140deg,#1b1a15,#10151b);border-radius:13px;padding:15px;display:none}.result.show{display:block}.result h3{color:#ffdc62;margin:0 0 8px;font-size:15px}.result p{font-size:12px;color:#d4dce5;margin:7px 0 13px}.profile{display:flex;align-items:center;gap:12px}.profile img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #39dfff}.profile strong{font-size:15px}.muted{color:#92a5b9;font-size:12px}.stats{display:flex;gap:28px;margin:13px 0}.stats b{display:block;font-size:19px}.video{border:1px solid #42536a;border-radius:9px;background:#dce4ef;color:#111;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;margin-top:12px}.video small{display:block;color:#3e4b5b;font-weight:500;margin-top:3px}.video img{width:52px;height:52px;object-fit:cover;border-radius:5px}.foot{text-align:center;color:#6f8298;font-size:10px;margin:18px 0 0}
+.taskbar{height:44px;background:#101820;border-top:1px solid #3b4857;display:flex;align-items:center;padding:0 18px;gap:17px;color:#dbe5ef;font-size:12px}.win{font-size:21px;color:#38baff}.taskright{margin-left:auto}
+@media(max-width:1050px){.shell{grid-template-columns:220px 1fr}.grid{grid-template-columns:1fr}.sidebar{padding:16px 12px}main{padding:20px}}
+@media(max-width:650px){.browser{height:68px}.shell{display:block}.sidebar{display:none}main{padding:16px}.heading h1{font-size:23px}.grid{display:block}.panel{margin-bottom:14px;padding:15px}.row{grid-template-columns:1fr}.taskbar{display:none}}
+</style></head>
 <body>
-<div class="wrap">
- <div class="top"><div class="brand">VIDEO<span>REPORT</span> LAB</div><div class="sim">DEMO SIMULATION</div></div>
- <h1>Video Review Console</h1>
- <p class="sub">A cinematic, fictional report-review interface for demonstrations and editing projects.</p>
+<div class="browser"><div class="tabrow"><div class="tab">◉ &nbsp; Video Review Console — Workspace</div><div class="dots">＋　－　□　×</div></div><div class="address">‹　›　↻　　🔒 &nbsp; review-console.local / workspace</div></div>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><img src="data:image/jpeg;base64,LOGOBASE64" alt="Tanjiro logo"><div><strong>VIDEO REVIEW LAB</strong><small>REVIEW WORKSPACE</small></div></div>
+ <nav class="nav"><div class="active"><span class="ico">⌂</span>Review Console</div><div><span class="ico">⚑</span>Report Workspace</div><div><span class="ico">♙</span>Account Overview</div><div><span class="ico">▷</span>Video Details</div><div><span class="ico">⬡</span>Guideline Checklist</div><div><span class="ico">▤</span>Activity Logs</div></nav>
+ <div class="sys"><h3>● Workspace Status</h3><p>Local interface <b class="online">Ready</b></p><p>Sample data <b class="online">Loaded</b></p><p>External connection <b>Disabled</b></p><p>Review mode <b>Simulation</b></p></div>
+</aside>
+<main>
+ <div class="heading"><div><h1>Review Console</h1><p>Video and account sample review workspace</p></div><div class="tag">UNOFFICIAL SIMULATION</div></div>
+ <div class="disclosure">Simulation workspace · Entered details and generated results are illustrative only. No external account is accessed and no report is submitted.</div>
  <div class="grid">
-  <section class="panel">
-   <h2>01 / Submit sample</h2>
-   <label>Video URL (display only — not fetched)</label>
-   <input id="url" type="url" placeholder="https://www.tiktok.com/@username/video/...">
-   <div class="row">
-    <div><label>Display name</label><input id="name" value="🖤 3 AM 🖤"></div>
-    <div><label>Username</label><input id="user" value="@unknown91592"></div>
-   </div>
-   <div class="row">
-    <div><label>Followers</label><input id="followers" value="5,346"></div>
-    <div><label>Total likes</label><input id="likes" value="115.2K"></div>
-   </div>
-   <label>Video title / description</label><input id="video" value="🖤 3 AM 🖤's video">
-   <label>Optional video thumbnail or profile screenshot</label><input id="imageFile" type="file" accept="image/*">
-   <p class="hint">Sample values are editable. The URL is not connected to TikTok and no account or video is accessed.</p>
-   <button class="btn" id="start">▶ START SIMULATED REVIEW</button>
-  </section>
-  <section class="panel">
-   <div class="status"><h2 style="margin:0">02 / Live system activity</h2><span class="pill" id="state">STANDBY</span></div>
-   <div class="bar"><div class="fill" id="fill"></div></div>
-   <div class="muted" style="display:flex;justify-content:space-between;margin-top:7px"><span id="phase">Waiting for sample input</span><b id="percent">0%</b></div>
-   <div class="logs" id="logs"><div>Console initialized.</div><div>Simulation environment ready.</div><div class="warn">No external platform connection detected.</div></div>
-   <div class="result" id="result">
-    <div class="resultbox">
-     <h3>SIMULATED RESULT — INELIGIBLE FOR RECOMMENDATION</h3>
-     <p>This is a fictional result for the demo only. It does not mean that the real video was reviewed, reported, restricted, or removed.</p>
-     <div class="profile"><div class="avatar">▶</div><div><b id="rname">🖤 3 AM 🖤</b><div class="muted" id="ruser">@unknown91592</div></div></div>
-     <div class="stats"><div><b id="rfollow">5,346</b><span class="muted">Followers</span></div><div><b id="rlikes">115.2K</b><span class="muted">Likes</span></div></div>
-     <div><b id="rvideo">🖤 3 AM 🖤's video</b></div>
-     <img id="preview" class="thumb" alt="Uploaded preview" style="display:none">
-     <p class="muted" style="margin-bottom:0">Demo status: “Report reviewed” · Fictional community-guideline notice</p>
-    </div>
-   </div>
-  </section>
- </div>
- <div class="foot">VIDEO REPORT LAB · FICTIONAL UI ONLY · NOT AFFILIATED WITH TIKTOK · NO REAL REPORTS ARE SUBMITTED</div>
-</div>
+ <section class="panel">
+  <h2>01 / SUBMIT SAMPLE</h2>
+  <label>Video URL</label><input id="url" placeholder="Paste a video URL (display only)">
+  <div class="row"><div><label>Account / Creator Name</label><div class="inputicon"><span>♙</span><input id="name" value="🖤 3 AM 🖤"></div></div><div><label>Username</label><div class="inputicon"><span>@</span><input id="user" value="@unknown91592"></div></div></div>
+  <div class="row"><div><label>Followers</label><input id="followers" value="5,346"></div><div><label>Total likes</label><input id="likes" value="115.2K"></div></div>
+  <label>Content title</label><input id="title" value="🖤 3 AM 🖤's video">
+  <label>Sample review category</label><select id="category"><option>Recommendation eligibility</option><option>Community guideline review</option><option>Content visibility check</option></select>
+  <label>Upload profile / video thumbnail</label><input type="file" id="file" accept="image/*">
+  <p class="hint">All fields are local sample data. The URL is not fetched or verified.</p>
+  <button class="btn" id="start">▶ &nbsp; START SAMPLE REVIEW</button>
+ </section>
+ <section class="panel">
+  <div class="activitytop"><h2 style="margin:0">02 / LIVE ACTIVITY</h2><span class="state" id="state">READY</span></div>
+  <div class="bar"><div class="fill" id="fill"></div></div><div class="progressline"><span id="phase">Waiting for sample input</span><b id="pct">0%</b></div>
+  <div class="logs" id="logs"><div>Workspace initialized.</div><div>Local review modules ready.</div><div class="warn">External platform connection is disabled.</div></div>
+  <div class="result" id="result">
+   <h3>🖤 SAMPLE RESULT — INELIGIBLE FOR RECOMMENDATION</h3>
+   <p>This generated result is illustrative and does not indicate that the real video was reviewed, reported, restricted, or removed.</p>
+   <div class="profile"><img src="data:image/jpeg;base64,LOGOBASE64" alt="Account avatar"><div><strong id="rname">🖤 3 AM 🖤</strong><div class="muted" id="ruser">@unknown91592</div></div></div>
+   <div class="stats"><div><b id="rfollow">5,346</b><span class="muted">Followers</span></div><div><b id="rlikes">115.2K</b><span class="muted">Likes</span></div></div>
+   <div><strong id="rtitle">🖤 3 AM 🖤's video</strong><div class="muted" id="rcat">Recommendation eligibility · Sample only</div></div>
+   <div class="video"><div>🖤 &nbsp; <span id="rtitle2">3 AM's video</span><small>Sample status: Review outcome generated</small></div><img id="preview" src="data:image/jpeg;base64,LOGOBASE64" alt="Sample thumbnail"></div>
+   <p class="muted" style="margin-bottom:0">Local simulation result · No real platform action taken</p>
+  </div>
+ </section></div>
+ <div class="foot">VIDEO REVIEW LAB · UNOFFICIAL LOCAL SIMULATION · NO PLATFORM AFFILIATION OR EXTERNAL ACTIONS</div>
+</main></div>
+<div class="taskbar"><span class="win">⊞</span><span>🔍 Search</span><span>▣</span><span>🌐</span><span>📁</span><span>Ps</span><span>Ae</span><span class="taskright">⌃　◉　🔊　🔋　9:04 PM</span></div>
 <script>
-const $=id=>document.getElementById(id);
-const messages=[
- ["Validating sample URL format...", "Checking demo profile fields...", "Loading sample account metadata..."],
- ["Initializing local review modules...", "Analyzing supplied preview image...", "Comparing sample labels with demo rules..."],
- ["Generating fictional review events...", "Preparing simulated recommendation status...", "Finalizing demo report..."]
-];
-$("start").addEventListener("click",()=>{
- if(!$("url").value.trim()){ $("url").focus(); $("phase").textContent="Enter a sample video URL first"; return; }
- const btn=$("start"), logs=$("logs"), fill=$("fill"), state=$("state"), phase=$("phase"), percent=$("percent");
- btn.disabled=true; $("result").classList.remove("show"); logs.innerHTML="";
- state.textContent="RUNNING"; fill.style.width="0%";
- let step=0, tick=0;
- const all=messages.flat();
- const timer=setInterval(()=>{
-   tick++; let p=Math.min(100,Math.round(tick/24*100)); fill.style.width=p+"%"; percent.textContent=p+"%";
-   phase.textContent=p<35?"Collecting sample data":p<70?"Running local simulation":"Building fictional report";
-   if(tick%2===0 && step<all.length){let d=document.createElement("div");d.textContent=all[step++];logs.appendChild(d);logs.scrollTop=logs.scrollHeight;}
-   if(tick===12){let d=document.createElement("div");d.className="warn";d.textContent="Reminder: this console is offline and cannot change platform content.";logs.appendChild(d);}
-   if(tick>=24){
-     clearInterval(timer); state.textContent="COMPLETE"; phase.textContent="Simulation finished"; btn.disabled=false;
-     $("rname").textContent=$("name").value||"Unknown account"; $("ruser").textContent=$("user").value||"@unknown";
-     $("rfollow").textContent=$("followers").value||"—"; $("rlikes").textContent=$("likes").value||"—";
-     $("rvideo").textContent=$("video").value||"Untitled video";
-     $("result").classList.add("show");
-     let d=document.createElement("div");d.className="bad";d.textContent="Demo report generated — no real action was taken.";logs.appendChild(d);logs.scrollTop=logs.scrollHeight;
-   }
- },250);
-});
-$("imageFile").addEventListener("change",e=>{
- const file=e.target.files[0]; if(!file)return;
- const reader=new FileReader(); reader.onload=()=>{$("preview").src=reader.result;$("preview").style.display="block";};reader.readAsDataURL(file);
-});
-</script>
-</body>
-</html>'''
-path = "/mnt/data/video_report_lab_simulation.html"
-with open(path, "w", encoding="utf-8") as f:
-    f.write(html)
-print(path)
+const $=x=>document.getElementById(x);
+$("start").onclick=()=>{
+ if(!$("url").value.trim()){ $("url").focus(); $("phase").textContent="Enter a sample URL to continue";return; }
+ const b=$("start"),logs=$("logs");b.disabled=true;$("result").classList.remove("show");logs.innerHTML="";
+ $("state").textContent="RUNNING";$("fill").style.width="0%";
+ const lines=["Parsing the entered sample URL...","Loading local account fields...","Reading supplied profile information...","Preparing video metadata preview...","Checking sample review category...","Running illustrative eligibility checks...","Generating local activity events...","Compiling sample review outcome...","Finalizing local report view..."];
+ let n=0;const timer=setInterval(()=>{n++;let p=Math.min(100,Math.round(n/20*100));$("fill").style.width=p+"%";$("pct").textContent=p+"%";$("phase").textContent=p<35?"Reading sample information":p<75?"Running illustrative checks":"Preparing result panel";
+ if(n%2===0&&lines.length){let d=document.createElement("div");d.textContent=lines.shift();logs.appendChild(d);logs.scrollTop=logs.scrollHeight;}
+ if(n===10){let d=document.createElement("div");d.className="warn";d.textContent="Offline mode: no request sent to any external platform.";logs.appendChild(d);}
+ if(n>=20){clearInterval(timer);b.disabled=false;$("state").textContent="COMPLETE";$("phase").textContent="Sample review completed";$("rname").textContent=$("name").value||"Unknown";$("ruser").textContent=$("user").value||"@unknown";$("rfollow").textContent=$("followers").value||"—";$("rlikes").textContent=$("likes").value||"—";$("rtitle").textContent=$("title").value||"Untitled sample";$("rtitle2").textContent=$("title").value||"Untitled sample";$("rcat").textContent=$("category").value+" · Sample only";$("result").classList.add("show");let d=document.createElement("div");d.className="bad";d.textContent="Local sample result generated. No real report submitted.";logs.appendChild(d);logs.scrollTop=logs.scrollHeight;}
+ },260);
+};
+$("file").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{$("preview").src=r.result};r.readAsDataURL(f)};
+</script></body></html>'''
