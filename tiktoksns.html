@@ -1,0 +1,101 @@
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Report Lab — Simulation</title>
+<style>
+:root{--bg:#070b13;--panel:#101827;--line:#24334a;--cyan:#46e6ff;--green:#54f0a2;--red:#ff5577;--muted:#8da0b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#172d4a 0,#070b13 48%);color:#eaf4ff;font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--cyan)}.sim{border:1px solid #8a6b25;color:#ffd875;background:#332711;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:800;letter-spacing:1px}
+h1{font-size:clamp(25px,5vw,42px);line-height:1.1;margin:22px 0 8px}.sub{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.panel{background:linear-gradient(145deg,#121d2d,#0c1421);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 16px 50px #0005}.panel h2{font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin:0 0 16px}
+label{display:block;color:#b8c9dc;font-size:12px;margin:13px 0 6px}input,textarea{width:100%;background:#080f1b;border:1px solid #2a3b53;color:#eff8ff;padding:12px;border-radius:9px;outline:none;font:inherit}input:focus,textarea:focus{border-color:var(--cyan)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:0;border-radius:10px;padding:14px;margin-top:17px;background:linear-gradient(90deg,#1aa9ce,#4769ff);color:white;font-weight:900;letter-spacing:.5px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.hint{font-size:11px;color:#8294aa;margin-top:8px}
+.status{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.pill{font-size:11px;border:1px solid #235c4c;color:var(--green);padding:5px 8px;border-radius:30px}.bar{height:9px;background:#07101c;border:1px solid #263950;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .25s}
+.logs{height:225px;overflow:auto;background:#050a12;border:1px solid #1e3046;border-radius:10px;padding:12px;font:12px/1.8 ui-monospace,monospace;color:#8fffc1;margin-top:14px}.logs div:before{content:"> ";color:var(--cyan)}.logs .warn{color:#ffd875}.logs .bad{color:#ff829a}
+.result{display:none;margin-top:16px}.result.show{display:block}.resultbox{border:1px solid #4d3d25;background:#1c1a15;border-radius:12px;padding:16px}.resultbox h3{color:#ffd875;margin:0 0 8px}.profile{display:flex;gap:14px;align-items:center}.avatar{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#193a68,#111);border:2px solid var(--cyan);display:grid;place-items:center;font-size:25px;flex-shrink:0}.muted{color:var(--muted);font-size:13px}.stats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}.stats b{display:block;font-size:19px}.thumb{width:100%;max-height:180px;object-fit:contain;background:#050a12;border-radius:8px;margin-top:12px}.foot{text-align:center;color:#62758d;font-size:11px;margin:22px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:14px}.panel{padding:16px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">VIDEO<span>REPORT</span> LAB</div><div class="sim">DEMO SIMULATION</div></div>
+ <h1>Video Review Console</h1>
+ <p class="sub">A cinematic, fictional report-review interface for demonstrations and editing projects.</p>
+ <div class="grid">
+  <section class="panel">
+   <h2>01 / Submit sample</h2>
+   <label>Video URL (display only — not fetched)</label>
+   <input id="url" type="url" placeholder="https://www.tiktok.com/@username/video/...">
+   <div class="row">
+    <div><label>Display name</label><input id="name" value="🖤 3 AM 🖤"></div>
+    <div><label>Username</label><input id="user" value="@unknown91592"></div>
+   </div>
+   <div class="row">
+    <div><label>Followers</label><input id="followers" value="5,346"></div>
+    <div><label>Total likes</label><input id="likes" value="115.2K"></div>
+   </div>
+   <label>Video title / description</label><input id="video" value="🖤 3 AM 🖤's video">
+   <label>Optional video thumbnail or profile screenshot</label><input id="imageFile" type="file" accept="image/*">
+   <p class="hint">Sample values are editable. The URL is not connected to TikTok and no account or video is accessed.</p>
+   <button class="btn" id="start">▶ START SIMULATED REVIEW</button>
+  </section>
+  <section class="panel">
+   <div class="status"><h2 style="margin:0">02 / Live system activity</h2><span class="pill" id="state">STANDBY</span></div>
+   <div class="bar"><div class="fill" id="fill"></div></div>
+   <div class="muted" style="display:flex;justify-content:space-between;margin-top:7px"><span id="phase">Waiting for sample input</span><b id="percent">0%</b></div>
+   <div class="logs" id="logs"><div>Console initialized.</div><div>Simulation environment ready.</div><div class="warn">No external platform connection detected.</div></div>
+   <div class="result" id="result">
+    <div class="resultbox">
+     <h3>SIMULATED RESULT — INELIGIBLE FOR RECOMMENDATION</h3>
+     <p>This is a fictional result for the demo only. It does not mean that the real video was reviewed, reported, restricted, or removed.</p>
+     <div class="profile"><div class="avatar">▶</div><div><b id="rname">🖤 3 AM 🖤</b><div class="muted" id="ruser">@unknown91592</div></div></div>
+     <div class="stats"><div><b id="rfollow">5,346</b><span class="muted">Followers</span></div><div><b id="rlikes">115.2K</b><span class="muted">Likes</span></div></div>
+     <div><b id="rvideo">🖤 3 AM 🖤's video</b></div>
+     <img id="preview" class="thumb" alt="Uploaded preview" style="display:none">
+     <p class="muted" style="margin-bottom:0">Demo status: “Report reviewed” · Fictional community-guideline notice</p>
+    </div>
+   </div>
+  </section>
+ </div>
+ <div class="foot">VIDEO REPORT LAB · FICTIONAL UI ONLY · NOT AFFILIATED WITH TIKTOK · NO REAL REPORTS ARE SUBMITTED</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const messages=[
+ ["Validating sample URL format...", "Checking demo profile fields...", "Loading sample account metadata..."],
+ ["Initializing local review modules...", "Analyzing supplied preview image...", "Comparing sample labels with demo rules..."],
+ ["Generating fictional review events...", "Preparing simulated recommendation status...", "Finalizing demo report..."]
+];
+$("start").addEventListener("click",()=>{
+ if(!$("url").value.trim()){ $("url").focus(); $("phase").textContent="Enter a sample video URL first"; return; }
+ const btn=$("start"), logs=$("logs"), fill=$("fill"), state=$("state"), phase=$("phase"), percent=$("percent");
+ btn.disabled=true; $("result").classList.remove("show"); logs.innerHTML="";
+ state.textContent="RUNNING"; fill.style.width="0%";
+ let step=0, tick=0;
+ const all=messages.flat();
+ const timer=setInterval(()=>{
+   tick++; let p=Math.min(100,Math.round(tick/24*100)); fill.style.width=p+"%"; percent.textContent=p+"%";
+   phase.textContent=p<35?"Collecting sample data":p<70?"Running local simulation":"Building fictional report";
+   if(tick%2===0 && step<all.length){let d=document.createElement("div");d.textContent=all[step++];logs.appendChild(d);logs.scrollTop=logs.scrollHeight;}
+   if(tick===12){let d=document.createElement("div");d.className="warn";d.textContent="Reminder: this console is offline and cannot change platform content.";logs.appendChild(d);}
+   if(tick>=24){
+     clearInterval(timer); state.textContent="COMPLETE"; phase.textContent="Simulation finished"; btn.disabled=false;
+     $("rname").textContent=$("name").value||"Unknown account"; $("ruser").textContent=$("user").value||"@unknown";
+     $("rfollow").textContent=$("followers").value||"—"; $("rlikes").textContent=$("likes").value||"—";
+     $("rvideo").textContent=$("video").value||"Untitled video";
+     $("result").classList.add("show");
+     let d=document.createElement("div");d.className="bad";d.textContent="Demo report generated — no real action was taken.";logs.appendChild(d);logs.scrollTop=logs.scrollHeight;
+   }
+ },250);
+});
+$("imageFile").addEventListener("change",e=>{
+ const file=e.target.files[0]; if(!file)return;
+ const reader=new FileReader(); reader.onload=()=>{$("preview").src=reader.result;$("preview").style.display="block";};reader.readAsDataURL(file);
+});
+</script>
+</body>
+</html>'''
+path = "/mnt/data/video_report_lab_simulation.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+print(path)
